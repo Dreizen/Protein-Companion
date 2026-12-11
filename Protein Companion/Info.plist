@@ -19,6 +19,8 @@
 		<integer>1</integer>
 		<integer>2</integer>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>The camera reads barcodes on packaged foods so you can log their protein.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations~ipad</key>
