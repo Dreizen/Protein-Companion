@@ -42,6 +42,7 @@ final class StoreManager {
         do {
             let loaded = try await Product.products(for: Self.productIDs)
             products = Self.productIDs.compactMap { id in loaded.first { $0.id == id } }
+            loadError = nil
         } catch {
             loadError = error.localizedDescription
         }

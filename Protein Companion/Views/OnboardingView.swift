@@ -160,6 +160,8 @@ struct OnboardingView: View {
                     .font(Theme.numeral(84))
                     .foregroundStyle(Theme.forest)
                     .contentTransition(.numericText())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                 Text("grams of protein a day")
                     .font(.subheadline)
                     .foregroundStyle(Theme.muted)

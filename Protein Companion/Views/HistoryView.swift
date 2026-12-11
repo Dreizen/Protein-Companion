@@ -213,6 +213,8 @@ struct HistoryView: View {
         let kg = profile.kilograms(fromDisplay: value)
         let date = Date.now
         context.insert(WeightEntry(date: date, kg: kg))
+        // The target follows the weight, so a weigh-in updates it without a trip to Settings.
+        profileStore.profile.weightKg = kg
         newWeight = ""
         if profile.healthEnabled {
             Task { await HealthSync.writeWeight(kg: kg, at: date) }

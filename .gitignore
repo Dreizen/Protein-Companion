@@ -1,4 +1,35 @@
+# macOS
 .DS_Store
-xcuserdata/
+.AppleDouble
+.LSOverride
+
+# Xcode
 build/
 DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager and local build output
+.build/
+.swiftpm/
+
+# The logic checks write their binary here when run with OUT_DIR
+.build/logic-checks/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Secrets that must never be committed
+*.p8
+*.p12
+*.mobileprovision
+.env
+.env.*

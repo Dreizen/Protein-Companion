@@ -62,11 +62,19 @@ struct ProteinWidgetView: View {
         max(0, Int((entry.target - entry.eaten).rounded()))
     }
 
+    /// The app may never have been opened on a day, and a week-old snapshot is ignored by WidgetStore.
+    private var hasData: Bool { entry.target > 0 }
+
+    private var statusText: String {
+        guard hasData else { return "No data yet" }
+        return left > 0 ? "\(left) g to go" : "Target reached"
+    }
+
     var body: some View {
         if family == .systemSmall {
             VStack(spacing: 10) {
                 ring
-                Text(left > 0 ? "\(left) g to go" : "Target reached")
+                Text(statusText)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(ink)
             }
@@ -79,10 +87,10 @@ struct ProteinWidgetView: View {
                         .font(.caption.weight(.semibold))
                         .textCase(.uppercase)
                         .foregroundStyle(forest)
-                    Text(left > 0 ? "\(left) g to go" : "Target reached")
+                    Text(statusText)
                         .font(.system(.title2, design: .serif).weight(.semibold))
                         .foregroundStyle(ink)
-                    Text("\(Int(entry.eaten)) of \(Int(entry.target)) g")
+                    Text(hasData ? "\(Int(entry.eaten)) of \(Int(entry.target)) g" : "Open the app to start")
                         .font(.footnote)
                         .foregroundStyle(ink.opacity(0.6))
                 }
@@ -101,10 +109,10 @@ struct ProteinWidgetView: View {
                 .stroke(progress >= 1 ? apricot : forest, style: StrokeStyle(lineWidth: 9, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             VStack(spacing: 0) {
-                Text("\(Int(entry.eaten))")
+                Text(hasData ? "\(Int(entry.eaten))" : "—")
                     .font(.system(size: 26, weight: .semibold, design: .rounded))
                     .foregroundStyle(ink)
-                Text("g")
+                Text(hasData ? "g" : "tap to open")
                     .font(.caption2)
                     .foregroundStyle(ink.opacity(0.6))
             }

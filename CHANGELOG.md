@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [semantic versioning](https://semver.org).
+
+## Unreleased
+
+### Fixed
+
+- **The onboarding Continue button sat almost in the centre.** It shared a row with Back, and its full-width frame spread the row's spare width across both buttons. Back moved to a top bar with the step tracker, and the primary button now sets its own full width.
+- **The widget claimed "Target reached" with no data.** When the app had never published a snapshot, or the snapshot was from another day, the widget read a target of 0 and treated it as reached. It now shows "No data yet".
+- **A logged weight did not move the protein target.** Weighing in from Progress now updates the profile weight, so the target follows, and a weigh-in is written to Apple Health when sync is on.
+- A failed product load no longer leaves an old error on screen when a later load succeeds.
+
+### Added
+
+- **Favorites:** long-press a meal on Today and save it, then re-log it in one tap from the top of Add food. Rename or delete favorites in Settings → Favorite meals.
+- **Home Screen widget** in small and medium sizes, reading the day's figure from a shared App Group and opening Today on tap.
+- **Apple Health sync:** optional, off by default, reversible. Dietary protein for each meal and body mass on weigh-in are written; body mass is read to fill in weight history.
+- **Weekly report** for Pro: daily average, days on target, per-meal averages with the strongest meal picked out, weight change, and a Share button.
+- **Adaptive reminders:** one reminder per meal that is still unlogged, at the hour the user usually logs that meal, with quiet hours for Pro.
+- **A new design system:** warm paper, forest ink, an apricot accent, serif headings, rounded numerals, cards, and the shared primary and secondary button styles.
+- Step animations, a week strip of days on target, numeric transitions on the ring, haptic feedback on steps and on reaching the target, and VoiceOver labels for the ring.
+- A daily protein target preview per meal on the last onboarding step.
+
+### Changed
+
+- The single daily reminder was replaced by per-meal reminders; `ReminderScheduler.apply` is now `refresh`.
+- Every food entry is inserted through `MealLogger.save`, so Health sync cannot miss a path.
+- The Progress screen became a scrolling card layout with the 30-day chart behind Pro and a link to the weekly report.
+- Debug builds can unlock Pro from Settings to review Pro screens without App Store Connect.
+
+### Documentation
+
+- README, MIT license, contributing guide, code of conduct, security policy, privacy policy, and this changelog.
+- `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `docs/TESTING.md`, `docs/DATA_SOURCES.md`.
+- `scripts/logic-checks.sh` and `Tools/LogicChecks/main.swift`: 47 assertions over the app's real logic, runnable without a simulator.
+- A GitHub Actions workflow that runs the logic checks and builds for the simulator.
+
+## 0.1.0
+
+### Added
+
+- Daily protein target from weight and goal, with a 50 g floor and a 5 g rounding.
+- Today screen with a progress ring, grams left, streak and meal-by-meal log.
+- Logging by built-in food search, live barcode scan through Open Food Facts, and manual quick add.
+- Pro meal description through the on-device model, with a rule-based fallback.
+- 7-day and 30-day charts, weight log, Settings, and a StoreKit 2 paywall.

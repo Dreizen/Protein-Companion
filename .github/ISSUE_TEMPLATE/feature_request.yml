@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a feature or an improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The app stays deliberately small: one purpose, no dependencies, no account. A feature that helps someone hit their protein floor with less effort is always worth a look.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation, not the screen. "When my appetite is low I can only eat half a portion" is more useful than "add a half portion button".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it belong?
+      options:
+        - Today
+        - Add food
+        - Progress
+        - Settings
+        - Onboarding
+        - Widget
+        - Apple Health
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: pro
+    attributes:
+      label: Is it for everyone, or a Pro feature?
+      options:
+        - Everyone
+        - Pro
+        - Not sure
+    validations:
+      required: true

@@ -62,7 +62,12 @@ struct HomeView: View {
             .onChange(of: entries.count) { _, _ in syncOutside() }
             .onChange(of: profile) { _, _ in syncOutside() }
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { syncOutside() }
+                switch phase {
+                case .active: syncOutside()
+                // Publish on the way out too, so the widget is already fresh when the user goes home.
+                case .background: WidgetSync.publish(eaten: eaten, target: target)
+                default: break
+                }
             }
         }
     }
@@ -93,11 +98,17 @@ struct HomeView: View {
                             .font(Theme.numeral(58))
                             .foregroundStyle(Theme.ink)
                             .contentTransition(.numericText())
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                         Text("of \(target.gramsText) g protein")
                             .font(.footnote)
                             .foregroundStyle(Theme.muted)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
                 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(eaten.gramsText) of \(target.gramsText) grams of protein today")
             Text(reached ? "Target reached" : "\(left.gramsText) g to go")
                 .font(Theme.display(.title2))
                 .foregroundStyle(reached ? Theme.forest : Theme.ink)

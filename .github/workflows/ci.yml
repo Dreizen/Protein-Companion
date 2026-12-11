@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  logic-checks:
+    name: Logic checks
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Run the logic checks
+        run: ./scripts/logic-checks.sh
+
+  simulator-build:
+    name: Simulator build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for the simulator
+        run: |
+          # The app targets iOS 26. Runners below that SDK skip the build with a warning
+          # instead of failing the workflow.
+          if ! xcodebuild -showsdks 2>/dev/null | grep -q "iphonesimulator26"; then
+            echo "::warning::This runner has no iOS 26 SDK, so the simulator build was skipped."
+            exit 0
+          fi
+          xcodebuild build \
+            -project "Protein Companion.xcodeproj" \
+            -scheme "Protein Companion" \
+            -destination "generic/platform=iOS Simulator" \
+            -skipPackagePluginValidation \
+            -quiet
