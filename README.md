@@ -52,6 +52,22 @@ Pro is a subscription with a free trial where the product offers one. Prices and
 - **Help & About** — how the target is worked out, why protein matters, seven answered questions, data sources, privacy policy and terms of use.
 - **Widget** — small and medium sizes showing eaten, left and the target, opening the app on Today when tapped.
 
+## Screens
+
+<p>
+  <img src="docs/screenshots/today.svg" width="230" alt="Today: ring, streak, week strip, high-protein picks and meal cards">
+  <img src="docs/screenshots/onboarding.svg" width="230" alt="Onboarding, last step: the daily target and the meal split">
+</p>
+<p>
+  <img src="docs/screenshots/add-food.svg" width="230" alt="Add food: favorites, grams and protein, barcode, food list and quick add">
+  <img src="docs/screenshots/progress.svg" width="230" alt="Progress: seven-day chart, weekly report row and the weight log">
+</p>
+<p>
+  <img src="docs/screenshots/about.svg" width="230" alt="Help and About: the target formula, why protein, questions and legal links">
+</p>
+
+These are design renders drawn from `Theme`, the shared components and the real copy, not captures of the running app. [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) says how to replace them with real screenshots and which sizes the App Store wants.
+
 ## Requirements
 
 - Xcode that ships the iOS 26 SDK (the app uses SwiftUI's iOS 26 APIs, `@Observable` and the on-device `FoundationModels` framework)

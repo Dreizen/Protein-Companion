@@ -43,6 +43,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 - README, MIT license, contributing guide, code of conduct, security policy, privacy policy, and this changelog.
 - `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `docs/TESTING.md`, `docs/DATA_SOURCES.md`.
+- `docs/SCREENSHOTS.md` with `docs/screenshots/`: SVG renders of the five screens, drawn from `Theme`, the shared components and the real copy, plus how to replace them with real captures.
+- `scripts/rewrite-history.sh`: rewrites the early commit subjects and credits VoxDroid as a co-author on every commit. It is a dry run unless `--apply` is given.
 - `scripts/logic-checks.sh` and `Tools/LogicChecks/main.swift`: 69 assertions over the app's real logic, runnable without a simulator, now covering the CSV export and the reminder learning rule.
 - A GitHub Actions workflow that runs the logic checks and builds for the simulator.
 

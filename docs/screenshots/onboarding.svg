@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-label="Onboarding, last step: the daily protein target, the formula, a meal split and the continue button">
+  <title>Onboarding</title>
+  <rect width="390" height="844" fill="#F7F2E8"/>
+
+  <!-- status bar -->
+  <text x="24" y="34" font-family="ui-rounded, system-ui, sans-serif" font-size="15" font-weight="600" fill="#1B2620">9:41</text>
+  <g fill="#1B2620">
+    <rect x="318" y="25" width="4" height="7" rx="1"/>
+    <rect x="325" y="22" width="4" height="10" rx="1"/>
+    <rect x="332" y="19" width="4" height="13" rx="1"/>
+    <rect x="339" y="16" width="4" height="16" rx="1"/>
+    <rect x="350" y="21" width="22" height="11" rx="3" fill="none" stroke="#1B2620" stroke-width="1.5" opacity="0.45"/>
+    <rect x="352" y="23" width="16" height="7" rx="2"/>
+  </g>
+
+  <!-- top bar: back and the step tracker -->
+  <circle cx="40" cy="78" r="20" fill="#FFFDF8"/>
+  <path d="M43 70 l-7 8 l7 8" fill="none" stroke="#1B2620" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="75" width="72" height="6" rx="3" fill="#1C5A43"/>
+  <rect x="154" y="75" width="72" height="6" rx="3" fill="#1C5A43"/>
+  <rect x="232" y="75" width="72" height="6" rx="3" fill="#1C5A43"/>
+  <rect x="310" y="75" width="60" height="6" rx="3" fill="#1C5A43"/>
+
+  <!-- step header -->
+  <circle cx="54" cy="140" r="34" fill="#1C5A43" fill-opacity="0.12"/>
+  <path d="M46 138 l6 6 l12 -12" fill="none" stroke="#1C5A43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="20" y="212" font-family="ui-serif, Georgia, serif" font-size="34" font-weight="600" fill="#1B2620">Your target</text>
+  <text x="20" y="238" font-family="system-ui, sans-serif" font-size="13" fill="#68706A">70.0 kg × 1.6 g per kg, rounded to 5 g</text>
+
+  <!-- target card -->
+  <rect x="20" y="258" width="350" height="188" rx="24" fill="#FFFDF8"/>
+  <text x="195" y="342" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="80" font-weight="600" fill="#1C5A43">110</text>
+  <text x="195" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#68706A">grams of protein a day</text>
+  <text x="195" y="404" text-anchor="middle" font-family="ui-serif, Georgia, serif" font-size="16" font-weight="600" fill="#1B2620">About 37 g at each of 3 meals</text>
+  <text x="195" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#68706A">Breakfast · Lunch · Dinner</text>
+
+  <!-- per-meal split -->
+  <rect x="20" y="462" width="76" height="84" rx="18" fill="#FFFDF8"/>
+  <text x="58" y="492" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#1C5A43">☀</text>
+  <text x="58" y="512" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1B2620">37 g</text>
+  <text x="58" y="530" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#68706A">Breakfast</text>
+
+  <rect x="112" y="462" width="76" height="84" rx="18" fill="#FFFDF8"/>
+  <text x="150" y="492" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#1C5A43">☀</text>
+  <text x="150" y="512" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1B2620">37 g</text>
+  <text x="150" y="530" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#68706A">Lunch</text>
+
+  <rect x="204" y="462" width="76" height="84" rx="18" fill="#FFFDF8"/>
+  <text x="242" y="492" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#1C5A43">☾</text>
+  <text x="242" y="512" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1B2620">37 g</text>
+  <text x="242" y="530" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#68706A">Dinner</text>
+
+  <rect x="296" y="462" width="74" height="84" rx="18" fill="#FFFDF8" fill-opacity="0.6"/>
+  <text x="333" y="512" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="16" font-weight="600" fill="#68706A">37 g</text>
+  <text x="333" y="530" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#68706A">Snack</text>
+
+  <!-- notes -->
+  <text x="20" y="588" font-family="system-ui, sans-serif" font-size="11" fill="#68706A">A starting point for tracking, not medical advice.</text>
+  <text x="20" y="606" font-family="system-ui, sans-serif" font-size="11" fill="#68706A">Check it with your care team.</text>
+  <text x="20" y="640" font-family="system-ui, sans-serif" font-size="11" fill="#68706A">🔒</text>
+  <text x="36" y="640" font-family="system-ui, sans-serif" font-size="11" fill="#68706A">Everything stays on this iPhone. No account, no sign-in.</text>
+
+  <!-- primary button -->
+  <rect x="20" y="740" width="350" height="56" rx="28" fill="#1C5A43"/>
+  <text x="195" y="774" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#FFFDF8">Start tracking</text>
+
+  <!-- home indicator -->
+  <rect x="150" y="830" width="90" height="5" rx="2.5" fill="#1B2620" fill-opacity="0.25"/>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-label="Add food sheet: favorites, grams and protein, barcode scanning, the food list and quick add">
+  <title>Add food</title>
+  <rect width="390" height="844" fill="#F7F2E8"/>
+
+  <!-- status bar -->
+  <text x="24" y="34" font-family="ui-rounded, system-ui, sans-serif" font-size="15" font-weight="600" fill="#1B2620">9:41</text>
+  <g fill="#1B2620">
+    <rect x="318" y="25" width="4" height="7" rx="1"/>
+    <rect x="325" y="22" width="4" height="10" rx="1"/>
+    <rect x="332" y="19" width="4" height="13" rx="1"/>
+    <rect x="339" y="16" width="4" height="16" rx="1"/>
+    <rect x="350" y="21" width="22" height="11" rx="3" fill="none" stroke="#1B2620" stroke-width="1.5" opacity="0.45"/>
+    <rect x="352" y="23" width="16" height="7" rx="2"/>
+  </g>
+
+  <!-- nav bar -->
+  <text x="20" y="70" font-family="system-ui, sans-serif" font-size="15" fill="#1C5A43">Cancel</text>
+  <text x="195" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#1B2620">Add to lunch</text>
+
+  <!-- segmented control -->
+  <rect x="20" y="86" width="350" height="32" rx="9" fill="#1C5A43" fill-opacity="0.1"/>
+  <rect x="22" y="88" width="171" height="28" rx="7" fill="#FFFDF8"/>
+  <text x="108" y="107" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1B2620">Search</text>
+  <text x="282" y="107" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#68706A">Describe</text>
+
+  <!-- favorites -->
+  <text x="36" y="152" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="#68706A">FAVORITES</text>
+  <path d="M38 172 l3 6 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 z" fill="#F2984A"/>
+  <text x="60" y="184" font-family="ui-serif, Georgia, serif" font-size="15" font-weight="600" fill="#1B2620">Chicken + rice</text>
+  <text x="60" y="200" font-family="system-ui, sans-serif" font-size="11" fill="#68706A">Chicken breast, cooked, white rice, cooked</text>
+  <text x="350" y="190" text-anchor="end" font-family="ui-rounded, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1C5A43">48.5 g</text>
+
+  <!-- selected food -->
+  <rect x="20" y="216" width="350" height="150" rx="20" fill="#FFFDF8"/>
+  <text x="40" y="244" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="#68706A">EGG, WHOLE</text>
+  <text x="40" y="290" font-family="ui-rounded, system-ui, sans-serif" font-size="34" font-weight="600" fill="#1B2620">50</text>
+  <text x="86" y="290" font-family="ui-serif, Georgia, serif" font-size="18" fill="#68706A">g</text>
+  <text x="350" y="290" text-anchor="end" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1C5A43">6.3 g protein</text>
+  <rect x="40" y="308" width="310" height="44" rx="22" fill="#1C5A43"/>
+  <text x="195" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#FFFDF8">Add Egg, whole</text>
+
+  <!-- barcode -->
+  <rect x="20" y="382" width="350" height="56" rx="20" fill="#FFFDF8"/>
+  <g stroke="#1C5A43" stroke-width="1.4">
+    <path d="M40 402 v16 M44 400 v20 M49 402 v16 M53 399 v22 M58 402 v16 M63 400 v20 M68 402 v16"/>
+  </g>
+  <text x="84" y="415" font-family="system-ui, sans-serif" font-size="13" fill="#1B2620">Scan a barcode</text>
+
+  <!-- food list -->
+  <text x="36" y="470" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="#68706A">FOODS</text>
+  <rect x="20" y="482" width="350" height="50" rx="16" fill="#FFFDF8"/>
+  <text x="40" y="513" font-family="system-ui, sans-serif" font-size="13" fill="#1B2620">Chicken breast, cooked</text>
+  <text x="350" y="513" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" fill="#68706A">31.0 g per 100 g</text>
+
+  <rect x="20" y="540" width="350" height="50" rx="16" fill="#FFFDF8"/>
+  <text x="40" y="571" font-family="system-ui, sans-serif" font-size="13" fill="#1B2620">Greek yogurt, plain nonfat</text>
+  <text x="350" y="571" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" fill="#68706A">10.0 g per 100 g</text>
+
+  <rect x="20" y="598" width="350" height="50" rx="16" fill="#FFFDF8"/>
+  <text x="40" y="629" font-family="system-ui, sans-serif" font-size="13" fill="#1B2620">Whey protein powder</text>
+  <text x="350" y="629" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" fill="#68706A">80.0 g per 100 g</text>
+
+  <!-- quick add -->
+  <text x="36" y="686" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="#68706A">QUICK ADD</text>
+  <rect x="20" y="698" width="350" height="46" rx="16" fill="#FFFDF8"/>
+  <text x="40" y="727" font-family="system-ui, sans-serif" font-size="13" fill="#68706A">Food name</text>
+  <rect x="20" y="752" width="350" height="46" rx="16" fill="#FFFDF8"/>
+  <text x="40" y="781" font-family="system-ui, sans-serif" font-size="13" fill="#68706A">Protein (g)</text>
+  <text x="40" y="820" font-family="system-ui, sans-serif" font-size="10" fill="#68706A">Enter the protein from a label or app you trust.</text>
+
+  <!-- home indicator -->
+  <rect x="150" y="830" width="90" height="5" rx="2.5" fill="#1B2620" fill-opacity="0.25"/>
+</svg>
