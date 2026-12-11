@@ -35,7 +35,7 @@ struct PaywallView: View {
                 .foregroundStyle(Theme.apricot)
                 .frame(width: 66, height: 66)
                 .background(Theme.apricot.opacity(0.18), in: Circle())
-                .symbolEffect(.bounce, options: .repeating)
+                .symbolEffect(.bounce, value: store.products.count)
             Text("Protect your muscle, one meal at a time")
                 .font(Theme.display(.largeTitle))
                 .foregroundStyle(Theme.ink)
@@ -136,10 +136,27 @@ struct PaywallView: View {
                 Task { await store.restorePurchases() }
             }
             .buttonStyle(SecondaryButtonStyle())
+            legalLinks
             Text("Payment is charged to your Apple Account at confirmation. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage them in your Apple Account settings. Protein Companion is for tracking and education only and is not medical advice.")
                 .font(.footnote)
                 .foregroundStyle(Theme.muted)
         }
+    }
+
+    /// Required inside any auto-renewing subscription screen by App Store guideline 3.1.2.
+    private var legalLinks: some View {
+        HStack(spacing: 10) {
+            legalLink("Privacy policy", Legal.privacy)
+            Text("·")
+                .foregroundStyle(Theme.muted)
+            legalLink("Terms of use", Legal.terms)
+        }
+    }
+
+    private func legalLink(_ title: String, _ url: URL) -> some View {
+        Link(title, destination: url)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Theme.forest)
     }
 
     /// Shown only when the product really has a free-trial introductory offer.

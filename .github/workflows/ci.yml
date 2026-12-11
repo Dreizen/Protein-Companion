@@ -20,7 +20,7 @@ jobs:
           xcodebuild -version
           swift --version
       - name: Run the logic checks
-        run: ./scripts/logic-checks.sh
+        run: bash scripts/logic-checks.sh
 
   simulator-build:
     name: Simulator build

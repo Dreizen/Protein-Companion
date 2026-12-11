@@ -13,9 +13,14 @@ Protein Companion is an iPhone app. It has no account, no server and no analytic
 | Favorite meals | Your iPhone, in the app's local database |
 | Settings — units, goal, appetite, target, reminder times | Your iPhone, in app preferences |
 | A single number for the Home Screen widget | A container shared only by the app and its widget |
-| The encrypted key container | Your iPhone, read only by the app |
 
 Nothing above is uploaded. Deleting the app deletes all of it. There is no way for the developer to recover it, because the developer never has it.
+
+## Export and deletion
+
+**Export** in Settings writes a CSV of every meal and weigh-in into the app's own temporary folder and hands it to the iOS share sheet, where you choose where it goes. The file is not uploaded anywhere by the app.
+
+**Delete all data** in Settings removes every meal, weigh-in and favorite meal from this iPhone, clears the widget's stored number, cancels the app's scheduled reminders and returns the app to onboarding. Data in Apple Health is not touched and stays in the Health app.
 
 ## Network requests
 
@@ -59,7 +64,7 @@ Protein Companion supports your nutrition. It is not medical advice, it does not
 
 ## Changes
 
-A change to this policy appears in this file, with the updated date above.
+A change to this policy appears in this file, with the updated date above. The same policy and the terms of use are also inside the app, under Settings → Help & About.
 
 ## Contact
 

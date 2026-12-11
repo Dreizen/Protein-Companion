@@ -6,7 +6,7 @@ Thanks for helping. This is a small SwiftUI app, so contributions stay small too
 
 1. Clone the repository and open `Protein Companion.xcodeproj`.
 2. Run the app in an iPhone simulator. Debug builds have a Pro toggle in Settings → Debug.
-3. Run `./scripts/logic-checks.sh` before and after your change.
+3. Run `bash scripts/logic-checks.sh` before and after your change.
 
 You do not need a paid developer account, an App Group or subscriptions to work on the app in the simulator.
 
@@ -36,7 +36,7 @@ Keep `Core` free of SwiftUI imports. That is what lets the logic checks compile 
 1. Change the logic in `Core`.
 2. Add or update an assertion in `Tools/LogicChecks/main.swift` with the value you expect and why.
 3. Update the Swift Testing case in `Protein CompanionTests` if the rule has one.
-4. Run `./scripts/logic-checks.sh`.
+4. Run `bash scripts/logic-checks.sh`.
 
 A rule change without an assertion will be asked for one in review.
 

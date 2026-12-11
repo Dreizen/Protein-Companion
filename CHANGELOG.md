@@ -10,9 +10,19 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - **The widget claimed "Target reached" with no data.** When the app had never published a snapshot, or the snapshot was from another day, the widget read a target of 0 and treated it as reached. It now shows "No data yet".
 - **A logged weight did not move the protein target.** Weighing in from Progress now updates the profile weight, so the target follows, and a weigh-in is written to Apple Health when sync is on.
 - A failed product load no longer leaves an old error on screen when a later load succeeds.
+- **The paywall sparkles bounced forever.** The symbol effect repeated without end; it now bounces once when the plans arrive.
+- **Quick add accepted zero.** A protein value of 0 left the Add button enabled and logged an empty entry.
+- **A logged weight left the widget and reminders behind.** Changing weight moves the target, so the widget snapshot and the scheduled reminders are refreshed too.
+- **A duplicate device-family declaration in `Info.plist`.** It repeated the build setting and made Xcode warn that it would be overwritten; the build setting is now the only one.
 
 ### Added
 
+- **Help & About:** how the target is worked out, why protein matters on appetite medication, seven answered questions, data sources, privacy policy and terms of use, with the version and build.
+- **CSV export** in Settings, under Your data: every meal and weigh-in, quoted properly and written with a byte-order mark so Excel opens accented names.
+- **Delete all data** in Settings, with a confirmation: meals, weights and favorites are removed, the widget clears, and the app starts again from onboarding. Apple Health is never touched.
+- **High-protein picks** on Today: the three largest unlogged servings, each logged in one tap, with an Undo for the last one.
+- **Privacy and terms links** inside the paywall, as App Store guideline 3.1.2 requires for auto-renewing subscriptions.
+- A note on the last onboarding step that nothing leaves the iPhone.
 - **Favorites:** long-press a meal on Today and save it, then re-log it in one tap from the top of Add food. Rename or delete favorites in Settings → Favorite meals.
 - **Home Screen widget** in small and medium sizes, reading the day's figure from a shared App Group and opening Today on tap.
 - **Apple Health sync:** optional, off by default, reversible. Dietary protein for each meal and body mass on weigh-in are written; body mass is read to fill in weight history.
@@ -33,8 +43,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 - README, MIT license, contributing guide, code of conduct, security policy, privacy policy, and this changelog.
 - `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `docs/TESTING.md`, `docs/DATA_SOURCES.md`.
-- `scripts/logic-checks.sh` and `Tools/LogicChecks/main.swift`: 47 assertions over the app's real logic, runnable without a simulator.
+- `scripts/logic-checks.sh` and `Tools/LogicChecks/main.swift`: 69 assertions over the app's real logic, runnable without a simulator, now covering the CSV export and the reminder learning rule.
 - A GitHub Actions workflow that runs the logic checks and builds for the simulator.
+
+### Removed
+
+- The template's unused `ApiKeyManager` and its empty `ENCRYPTED_KEYS.plist`. The app reads no API key, and the manager was the only source of a build warning. A clean build is now warning-free.
 
 ## 0.1.0
 

@@ -29,6 +29,8 @@ Fixes land on the `main` branch. Only the current App Store version is supported
 - Rate limits or outages of Open Food Facts, or wrong figures in its database (report those to Open Food Facts).
 - Wrong protein values in the built-in food list: those are data-quality bugs, reported as normal issues.
 
-## Template leftovers
+## Secrets
 
-`Protein Companion/Utils/ApiKeyManager.swift` and `ENCRYPTED_KEYS.plist` come from the project template. The app reads no API key, so nothing secret is stored there today. If a key is ever added, it belongs in the keychain through `ApiKeyManager`, never in source, and never in this repository.
+The app reads no API key and holds no secret. The template's unused `ApiKeyManager` and its empty `ENCRYPTED_KEYS.plist` were removed, so nothing in this repository can decrypt or use a key. Open Food Facts needs no key.
+
+If a service that needs a key is ever added, the key belongs in the keychain, never in source, never in a plist in the bundle (which anyone can read) and never in this repository or its history.

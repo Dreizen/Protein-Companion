@@ -176,7 +176,6 @@ check(MealSlot.suggested(at: hour(18)) == .dinner, "18:00 suggests dinner")
 check(MealSlot.suggested(at: hour(23)) == .snack, "23:00 suggests snack")
 
 // MARK: Profile decoding
-
 let oldJSON = #"{"weightKg":90,"usesPounds":false,"hasOnboarded":true}"#
 let decoded = try! JSONDecoder().decode(Profile.self, from: oldJSON.data(using: .utf8)!)
 check(decoded.weightKg == 90 && !decoded.usesPounds, "old profile keeps its weight and units")
@@ -186,6 +185,79 @@ check(decoded.hasOnboarded, "onboarding flag survives")
 
 let roundTrip = try! JSONDecoder().decode(Profile.self, from: try! JSONEncoder().encode(quiet))
 check(roundTrip == quiet, "a profile survives an encode and decode round trip")
+
+// MARK: CSV export
+
+func csvDay(_ date: Date) -> String {
+    let parts = calendar.dateComponents([.year, .month, .day], from: date)
+    return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+}
+
+var csvProfile = Profile()
+csvProfile.usesPounds = true
+let csvEntries = [
+    FoodEntry(date: today, meal: .lunch, name: "Chicken, roasted", grams: 120, protein: 37.2),
+    FoodEntry(date: day(-1), meal: .breakfast, name: "He said \"hi\"", grams: 50, protein: 6.3)
+]
+let csvWeights = [WeightEntry(date: today, kg: 70)]
+let csv = CSVExport.text(entries: csvEntries, weights: csvWeights, profile: csvProfile)
+let csvLines = csv.split(separator: "\n").map(String.init)
+print("     csv: \(csvLines)")
+
+check(csvLines.count == 4, "header, two meals and one weigh-in")
+check(csvLines[0] == "Kind,Date,Meal,Food,Grams,Protein g,Weight lb", "header names the weight unit")
+check(csvLines[1] == "meal,\(csvDay(day(-1))),Breakfast,\"He said \"\"hi\"\"\",50.0,6.3,",
+      "quotes are doubled and the oldest meal comes first")
+check(csvLines[2] == "meal,\(csvDay(today)),Lunch,\"Chicken, roasted\",120.0,37.2,",
+      "a comma in a food name is quoted")
+check(csvLines[3] == "weight,\(csvDay(today)),,,,,154.3",
+      "a weigh-in lands in the weight column and leaves the meal columns empty")
+check(csv.hasSuffix("\n"), "the file ends with a newline")
+
+let emptyCSV = CSVExport.text(entries: [], weights: [], profile: csvProfile)
+check(emptyCSV == "Kind,Date,Meal,Food,Grams,Protein g,Weight lb\n", "an empty export is only the header")
+
+func csvRow(named name: String) -> String {
+    CSVExport.text(
+        entries: [FoodEntry(date: today, meal: .snack, name: name, grams: 1, protein: 1)],
+        weights: [], profile: csvProfile
+    )
+}
+
+check(csvRow(named: "plain").contains(",plain,1.0,"), "a plain name is left unquoted")
+check(csvRow(named: "with, comma").contains("\"with, comma\""), "a comma forces quotes")
+check(csvRow(named: "with \"quote\"").contains("\"with \"\"quote\"\"\""), "a quote is doubled")
+check(csvRow(named: "with\nnewline").contains("\"with\nnewline\""), "a line break is quoted, as RFC 4180 allows")
+check(csvRow(named: "Çökelek").contains("Çökelek"), "an accented name is kept as typed")
+
+// MARK: Adaptive reminders
+
+func logged(_ slot: MealSlot, hour: Int, daysAgo: Int = 0) -> FoodEntry {
+    let entry = FoodEntry(date: today, meal: slot, name: "Egg", grams: 50, protein: 6.3)
+    let base = calendar.date(byAdding: .day, value: -daysAgo, to: today)!
+    entry.createdAt = calendar.date(bySettingHour: hour, minute: 5, second: 0, of: base)!
+    return entry
+}
+
+let morning = [logged(.breakfast, hour: 8), logged(.breakfast, hour: 9), logged(.breakfast, hour: 21)]
+check(ReminderScheduler.learnedHour(for: .breakfast, entries: morning, now: today, calendar: calendar) == 9,
+      "the median hour wins over an outlier")
+
+check(ReminderScheduler.learnedHour(for: .breakfast, entries: Array(morning.prefix(2)), now: today, calendar: calendar) == nil,
+      "two entries are not enough to learn a time")
+
+let stale = [logged(.breakfast, hour: 8, daysAgo: 20), logged(.breakfast, hour: 9, daysAgo: 21),
+             logged(.breakfast, hour: 10, daysAgo: 22)]
+check(ReminderScheduler.learnedHour(for: .breakfast, entries: stale, now: today, calendar: calendar) == nil,
+      "entries older than 14 days are ignored")
+
+check(ReminderScheduler.learnedHour(for: .lunch, entries: morning, now: today, calendar: calendar) == nil,
+      "each meal learns its own hour")
+
+let evenCount = [logged(.dinner, hour: 18), logged(.dinner, hour: 21),
+                 logged(.dinner, hour: 17), logged(.dinner, hour: 19)]
+check(ReminderScheduler.learnedHour(for: .dinner, entries: evenCount, now: today, calendar: calendar) == 19,
+      "an even count takes the upper middle hour")
 
 print(failures == 0 ? "\nALL CHECKS PASSED" : "\n\(failures) CHECK(S) FAILED")
 exit(failures == 0 ? 0 : 1)

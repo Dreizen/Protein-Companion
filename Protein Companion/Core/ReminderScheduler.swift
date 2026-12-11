@@ -37,7 +37,8 @@ enum ReminderScheduler {
     }
 
     /// Median hour this meal was logged over the last 14 days. Nil until there are three entries.
-    static func learnedHour(for slot: MealSlot, entries: [FoodEntry], now: Date, calendar: Calendar) -> Int? {
+    /// Not isolated to the main actor, so the rule can be checked without a notification centre.
+    nonisolated static func learnedHour(for slot: MealSlot, entries: [FoodEntry], now: Date, calendar: Calendar) -> Int? {
         let cutoff = calendar.date(byAdding: .day, value: -14, to: now) ?? now
         let hours = entries
             .filter { $0.meal == slot && $0.createdAt >= cutoff }

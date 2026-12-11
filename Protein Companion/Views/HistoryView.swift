@@ -51,6 +51,7 @@ struct HistoryView: View {
             }
             .paperBackground()
             .navigationBarHidden(true)
+            .scrollDismissesKeyboard(.interactively)
             .sheet(isPresented: $showingPaywall) {
                 PaywallView()
             }
@@ -219,6 +220,11 @@ struct HistoryView: View {
         if profile.healthEnabled {
             Task { await HealthSync.writeWeight(kg: kg, at: date) }
         }
+        // A new weight moves the target, so the widget and the reminders follow it.
+        let updated = profileStore.profile
+        let todayTotal = ProteinTarget.dailyTotals(entries)[Calendar.current.startOfDay(for: .now)] ?? 0
+        WidgetSync.publish(eaten: todayTotal, target: ProteinTarget.dailyGrams(for: updated))
+        Task { await ReminderScheduler.refresh(updated, entries: entries, hasPro: store.hasPro) }
     }
 
     /// Reads the last 90 days of weight from Health and adds anything not already logged here.

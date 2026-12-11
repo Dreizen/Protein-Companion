@@ -17,6 +17,8 @@ struct HomeView: View {
 
     @State private var addingMeal: MealSlot?
     @State private var favoriteSaves = 0
+    @State private var pickLogs = 0
+    @State private var lastPick: (name: String, id: PersistentIdentifier)?
 
     private var profile: Profile { profileStore.profile }
     private var target: Double { ProteinTarget.dailyGrams(for: profile) }
@@ -43,6 +45,9 @@ struct HomeView: View {
                     header
                     hero
                     weekStrip
+                    if left > 0 && !picks.isEmpty {
+                        quickPicks
+                    }
                     ForEach(profile.mealSlots) { slot in
                         mealCard(slot)
                     }
@@ -58,6 +63,7 @@ struct HomeView: View {
             }
             .sensoryFeedback(.success, trigger: reached)
             .sensoryFeedback(.success, trigger: favoriteSaves)
+            .sensoryFeedback(.success, trigger: pickLogs)
             .task { syncOutside() }
             .onChange(of: entries.count) { _, _ in syncOutside() }
             .onChange(of: profile) { _, _ in syncOutside() }
@@ -242,6 +248,97 @@ struct HomeView: View {
         let name = foods.prefix(2).map(\.name).joined(separator: " + ")
         context.insert(SavedMeal(name: name, meal: slot, foods: foods))
         favoriteSaves += 1
+    }
+
+    /// The biggest protein for one serving that is not logged yet, so a low appetite still has options.
+    private var picks: [Food] {
+        let logged = Set(todayEntries.map(\.name))
+        return FoodDatabase.foods
+            .filter { !logged.contains($0.name) }
+            .sorted { $0.protein(for: $0.servingGrams) > $1.protein(for: $1.servingGrams) }
+            .prefix(3)
+            .map { $0 }
+    }
+
+    private var quickPicks: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("High-protein picks")
+                    .font(Theme.display(.title3))
+                    .foregroundStyle(Theme.ink)
+                Text("One serving, logged in one tap")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.muted)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            ForEach(picks) { food in
+                Button {
+                    logPick(food)
+                } label: {
+                    HStack(spacing: 12) {
+                        Text(food.protein(for: food.servingGrams).gramsText)
+                            .font(Theme.numeral(17))
+                            .foregroundStyle(Theme.forest)
+                            .frame(width: 46, height: 34)
+                            .background(Theme.forest.opacity(0.1), in: Capsule())
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(food.name)
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(Theme.ink)
+                            Text("\(food.servingName) · \(Int(food.servingGrams)) g")
+                                .font(.caption)
+                                .foregroundStyle(Theme.muted)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(Theme.forest)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+
+            if let lastPick {
+                HStack(spacing: 10) {
+                    Text("\(lastPick.name) logged")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.muted)
+                    Spacer(minLength: 0)
+                    Button("Undo") {
+                        undoLastPick()
+                    }
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.forest)
+                }
+                .transition(.opacity)
+            }
+        }
+        .card()
+        .animation(.smooth, value: lastPick?.id)
+    }
+
+    private func logPick(_ food: Food) {
+        let entry = MealLogger.save(
+            name: food.name,
+            grams: food.servingGrams,
+            protein: food.protein(for: food.servingGrams),
+            meal: MealSlot.suggested(),
+            into: context,
+            healthEnabled: profile.healthEnabled
+        )
+        lastPick = (entry.name, entry.persistentModelID)
+        pickLogs += 1
+    }
+
+    /// A one-tap log deserves one tap back, in case the wrong food was pressed.
+    private func undoLastPick() {
+        guard let last = lastPick else { return }
+        if let entry = context.model(for: last.id) as? FoodEntry {
+            context.delete(entry)
+        }
+        lastPick = nil
     }
 
     /// Keeps the widget, the meal reminders and the Today totals in step with the log.

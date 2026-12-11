@@ -16,11 +16,6 @@
 	<string>1</string>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera reads barcodes on packaged foods so you can log their protein.</string>
-	<key>UIDeviceFamily</key>
-	<array>
-		<integer>1</integer>
-		<integer>2</integer>
-	</array>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Protein Companion reads your weight from Health so your weight history stays complete.</string>
 	<key>NSHealthUpdateUsageDescription</key>

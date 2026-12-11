@@ -9,7 +9,6 @@ Views/            SwiftUI screens, one file per screen
 Design/           Theme (colours, type) and shared components and button styles
 Models/           SwiftData models, Profile, ProfileStore
 Core/             Pure logic with no SwiftUI imports
-Utils/            ApiKeyManager (template leftover, unused)
 Widget extension/ Its own view, reading a snapshot from the App Group
 ```
 
@@ -28,7 +27,17 @@ Widget extension/ Its own view, reading a snapshot from the App Group
 
 ## One writer for meals
 
-Every path that logs food goes through `MealLogger.save`, which inserts the entry and, when the user turned Apple Health on, writes the same protein as a Health sample. Before this existed, three call sites inserted entries directly and Health sync would have missed two of them.
+Every path that logs food goes through `MealLogger.save`, which inserts the entry and, when the user turned Apple Health on, writes the same protein as a Health sample. It returns the entry it created, which is how the Today screen's one-tap picks can offer an Undo. Before this existed, three call sites inserted entries directly and Health sync would have missed two of them.
+
+## Export, reset and legal pages
+
+- `CSVExport` turns the whole store into one CSV: a `Kind` column distinguishes meals from weigh-ins, every field is quoted when it needs to be, and dates are locale-free. `write` adds a byte-order mark so Excel reads accented names correctly.
+- `DataReset.eraseAll` deletes the three model types, clears the widget snapshot, drops the scheduled reminders and resets the profile. It never touches Apple Health.
+- `Legal` holds the one place the privacy, terms and issue URLs live, so the paywall and Help & About cannot drift apart.
+
+## Quick picks
+
+The Today screen offers the three largest servings that are not logged yet, ranked by protein per serving, because that is the number that fills the ring. A tap logs one serving into the suggested meal slot and offers an Undo for the last one, since a one-tap log deserves one tap back.
 
 ## Reminders
 

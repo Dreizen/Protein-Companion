@@ -4,9 +4,15 @@ import SwiftData
 struct SettingsView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(StoreManager.self) private var store
+    @Environment(\.modelContext) private var context
     @Query(sort: \FoodEntry.createdAt) private var entries: [FoodEntry]
+    @Query(sort: \WeightEntry.date, order: .reverse) private var weights: [WeightEntry]
+
     @State private var showingPaywall = false
     @State private var healthError: String?
+    @State private var dataError: String?
+    @State private var exportURL: URL?
+    @State private var confirmingErase = false
 
     var body: some View {
         @Bindable var profiles = profileStore
@@ -85,12 +91,31 @@ struct SettingsView: View {
                     Text("Protein you log is written to Health, and weight syncs both ways. Turning this off keeps everything on this iPhone.")
                 }
 
-                Section("Your data") {
+                Section {
                     NavigationLink {
                         FavoritesView()
                     } label: {
                         Label("Favorite meals", systemImage: "star")
                     }
+                    if let exportURL {
+                        ShareLink(item: exportURL) {
+                            Label("Export data (CSV)", systemImage: "square.and.arrow.up")
+                        }
+                    }
+                    Button(role: .destructive) {
+                        confirmingErase = true
+                    } label: {
+                        Label("Delete all data", systemImage: "trash")
+                    }
+                    if let dataError {
+                        Text(dataError)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                    }
+                } header: {
+                    Text("Your data")
+                } footer: {
+                    Text("Export saves every meal and weigh-in as a CSV. Deleting removes everything from this iPhone and starts again from onboarding. Data in Apple Health is not touched.")
                 }
 
                 Section("Pro") {
@@ -109,28 +134,42 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    NavigationLink {
+                        AboutView()
+                    } label: {
+                        Label("Help & About", systemImage: "questionmark.circle")
+                    }
+                    Link("Privacy policy", destination: Legal.privacy)
+                    Link("Terms of use", destination: Legal.terms)
+                    Link("Barcode data: Open Food Facts (ODbL)", destination: Legal.openFoodFacts)
+                } header: {
+                    Text("About")
+                } footer: {
+                    Text("Protein Companion supports your nutrition. It is not medical advice. Keep following your care team's plan.")
+                }
+
 #if DEBUG
                 Section("Debug") {
                     Toggle("Unlock Pro in this build", isOn: $purchases.debugUnlocked)
                 }
 #endif
-
-                Section {
-                    Link("Barcode data: Open Food Facts (ODbL)", destination: URL(string: "https://world.openfoodfacts.org")!)
-                } header: {
-                    Text("Data sources")
-                }
-
-                Section {
-                    Text("Protein Companion supports your nutrition. It is not medical advice. Keep following your care team's plan.")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.muted)
-                }
             }
             .themedList()
             .navigationTitle("Settings")
             .onChange(of: profileStore.profile) { _, _ in
                 Task { await ReminderScheduler.refresh(profileStore.profile, entries: entries, hasPro: store.hasPro) }
+            }
+            // Only the unit changes the export, so typing a weight does not rewrite the file.
+            .onChange(of: profileStore.profile.usesPounds) { _, _ in refreshExport() }
+            .onChange(of: entries.count) { _, _ in refreshExport() }
+            .onChange(of: weights.count) { _, _ in refreshExport() }
+            .task { refreshExport() }
+            .confirmationDialog("Delete everything from this iPhone?", isPresented: $confirmingErase, titleVisibility: .visible) {
+                Button("Delete all data", role: .destructive) { eraseAll() }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Meals, weights and favorite meals are deleted, and the app starts again from onboarding. Apple Health data is not touched.")
             }
             .sheet(isPresented: $showingPaywall) {
                 PaywallView()
@@ -153,5 +192,19 @@ struct SettingsView: View {
                 healthError = "Health access was not granted. You can allow it later in the Health app."
             }
         }
+    }
+
+    private func eraseAll() {
+        do {
+            try DataReset.eraseAll(in: context, profileStore: profileStore)
+            dataError = nil
+            refreshExport()
+        } catch {
+            dataError = "Could not delete everything. Try again."
+        }
+    }
+
+    private func refreshExport() {
+        exportURL = try? CSVExport.write(entries: entries, weights: weights, profile: profileStore.profile)
     }
 }

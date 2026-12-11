@@ -170,7 +170,7 @@ struct AddFoodView: View {
                 Button("Add") {
                     add(name: manualName.isEmpty ? "Quick add" : manualName, grams: 0, protein: manualProtein.asNumber ?? 0)
                 }
-                .disabled(manualProtein.asNumber == nil)
+                .disabled((manualProtein.asNumber ?? 0) <= 0)
             } header: {
                 Text("Quick add")
             } footer: {
@@ -178,6 +178,7 @@ struct AddFoodView: View {
             }
         }
         .themedList()
+        .scrollDismissesKeyboard(.interactively)
         .searchable(text: $query, prompt: "Chicken, eggs, yogurt")
         .sheet(isPresented: $scanning) {
             BarcodeScannerView { code in
@@ -249,6 +250,7 @@ struct AddFoodView: View {
                 }
             }
             .themedList()
+            .scrollDismissesKeyboard(.interactively)
         } else {
             ContentUnavailableView {
                 Label("Describe meals with Pro", systemImage: "sparkles")

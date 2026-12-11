@@ -12,17 +12,23 @@ struct OnboardingView: View {
     var body: some View {
         VStack(spacing: 0) {
             topBar
-            Group {
-                switch step {
-                case 0: weightStep
-                case 1: goalStep
-                case 2: appetiteStep
-                default: targetStep
+            ScrollView {
+                Group {
+                    switch step {
+                    case 0: weightStep
+                    case 1: goalStep
+                    case 2: appetiteStep
+                    default: targetStep
+                    }
                 }
+                .id(step)
+                .transition(.opacity.combined(with: .move(edge: .trailing)))
+                .frame(maxWidth: .infinity, alignment: .topLeading)
+                .padding(.vertical, 8)
             }
-            .id(step)
-            .transition(.opacity.combined(with: .move(edge: .trailing)))
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            // On a small iPhone with large text the steps still fit, and can be scrolled when they do not.
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
             footer
         }
         .padding(.horizontal, 24)
@@ -107,6 +113,8 @@ struct OnboardingView: View {
                     .multilineTextAlignment(.center)
                     .keyboardType(.decimalPad)
                     .fixedSize()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                     .contentTransition(.numericText())
                 Text(profileStore.profile.weightUnit)
                     .font(Theme.display(.title))
@@ -186,6 +194,9 @@ struct OnboardingView: View {
                 }
             }
             Text("A starting point for tracking, not medical advice. Check it with your care team.")
+                .font(.footnote)
+                .foregroundStyle(Theme.muted)
+            Label("Everything stays on this iPhone. No account, no sign-in.", systemImage: "lock.fill")
                 .font(.footnote)
                 .foregroundStyle(Theme.muted)
         }

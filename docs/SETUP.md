@@ -52,11 +52,11 @@ Add a StoreKit configuration file with both product identifiers to the scheme (R
 
 These are not code problems, but the app cannot ship without them:
 
-- **Terms of Use and Privacy Policy links on the paywall.** App Store guideline 3.1.2 requires both, reachable from inside the app, for any auto-renewing subscription. Publish `PRIVACY.md` and a Terms page (GitHub Pages works) and add the two links to `PaywallView` before submitting.
+- **Publish the repository before submitting.** The paywall and Help & About link to `PRIVACY.md` and `TERMS.md` in this repository, which is exactly what guideline 3.1.2 asks for. The links only resolve once the repository is public at `github.com/VoxDroid/Protein-Companion`. If you rename the repository or your account, update `Protein Companion/Core/Legal.swift`.
 - **Verify the food values.** The 32 entries in `FoodDatabase.swift` are approximations written by hand. Check each one against USDA FoodData Central and correct it.
 - **Replace the placeholder bundle identifier** (step 1) and the placeholder product identifiers.
 - **App icon and screenshots.** The icon exists in `Assets.xcassets`; the App Store still needs 6.9" and 6.5" screenshots.
-- **Health disclaimer.** Keep the medical disclaimer visible on the last onboarding step and in Settings; it is the reason the app does not read as medical advice.
+- **Health disclaimer.** Keep the medical disclaimer visible on the last onboarding step, in Settings and in Help & About; it is the reason the app does not read as medical advice.
 
 ## 5. App Review notes
 

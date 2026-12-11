@@ -8,7 +8,7 @@
 
 ## How it was checked
 
-- [ ] `./scripts/logic-checks.sh` passes
+- [ ] `bash scripts/logic-checks.sh` passes
 - [ ] The app builds and the change was tried in a simulator
 - [ ] A rule change comes with an assertion in `Tools/LogicChecks/main.swift`
 

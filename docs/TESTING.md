@@ -3,10 +3,12 @@
 ## What runs anywhere: logic checks
 
 ```bash
-./scripts/logic-checks.sh
+bash scripts/logic-checks.sh
 ```
 
-The script compiles the app's real model and logic files on macOS with the local SDK and runs 52 assertions. It needs no simulator, no signing and no Apple Developer account, so it works on any Mac with command line tools and in CI.
+`chmod +x scripts/logic-checks.sh` once if you prefer `./scripts/logic-checks.sh`.
+
+The script compiles the app's real model and logic files on macOS with the local SDK and runs 69 assertions. It needs no simulator, no signing and no Apple Developer account, so it works on any Mac with command line tools and in CI.
 
 Covered:
 
@@ -20,6 +22,8 @@ Covered:
 | Weekly report | Seven days, average, target, days on target, strongest meal, weight change, empty week |
 | Quiet hours | Wrapping past midnight, same-day range, turned off |
 | Number input | Comma decimals, whitespace, text |
+| CSV export | Header, oldest first, comma and quote and line-break quoting, an accented name, a weigh-in in the weight column, an empty export |
+| Adaptive reminders | The median hour, a 3-entry minimum, entries older than 14 days, each meal learning its own hour, an even count |
 | Profile | Old saved profiles, defaults for missing fields, encode and decode round trip |
 
 Add an assertion whenever you change a rule. The harness is `Tools/LogicChecks/main.swift`; it stubs the iOS-only on-device model so the rule-based parser can be compiled on macOS.

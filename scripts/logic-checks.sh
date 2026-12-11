@@ -2,8 +2,8 @@
 # Compiles the app's pure logic and model files on macOS and asserts known-good values.
 # It needs nothing but the Xcode command line tools: no simulator, no signing.
 #
-#   ./scripts/logic-checks.sh
-#   OUT_DIR=.build/logic-checks ./scripts/logic-checks.sh
+#   bash scripts/logic-checks.sh
+#   OUT_DIR=.build/logic-checks bash scripts/logic-checks.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -23,6 +23,8 @@ swiftc \
   "Protein Companion/Core/ProteinTarget.swift" \
   "Protein Companion/Core/FoodDatabase.swift" \
   "Protein Companion/Core/MealEstimator.swift" \
-  "Protein Companion/Core/WeeklyReport.swift"
+  "Protein Companion/Core/WeeklyReport.swift" \
+  "Protein Companion/Core/CSVExport.swift" \
+  "Protein Companion/Core/ReminderScheduler.swift"
 
 "$OUT_DIR/logic-checks"
