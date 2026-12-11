@@ -119,6 +119,10 @@ Next candidates: editing a logged meal, filtering the food list by diet, protein
 
 Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first. Security reports go through [SECURITY.md](SECURITY.md).
 
+## Authors
+
+Created and maintained by [VoxDroid](https://github.com/VoxDroid) · izeno.contact@gmail.com. See [AUTHORS.md](AUTHORS.md).
+
 ## License
 
 [MIT](LICENSE) © 2026 VoxDroid
