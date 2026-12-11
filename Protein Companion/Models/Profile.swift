@@ -59,8 +59,28 @@ struct Profile: Codable, Equatable {
     var goal = ProteinGoal.loseWeight
     var appetite = Appetite.normal
     var reminderEnabled = false
-    var reminderHour = 12
+    var quietHoursEnabled = false
+    var quietStartHour = 22
+    var quietEndHour = 7
+    var healthEnabled = false
     var hasOnboarded = false
+
+    init() {}
+
+    /// Older saved profiles lack the newer fields, so every field falls back to its default.
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        weightKg = try values.decodeIfPresent(Double.self, forKey: .weightKg) ?? 70
+        usesPounds = try values.decodeIfPresent(Bool.self, forKey: .usesPounds) ?? true
+        goal = try values.decodeIfPresent(ProteinGoal.self, forKey: .goal) ?? .loseWeight
+        appetite = try values.decodeIfPresent(Appetite.self, forKey: .appetite) ?? .normal
+        reminderEnabled = try values.decodeIfPresent(Bool.self, forKey: .reminderEnabled) ?? false
+        quietHoursEnabled = try values.decodeIfPresent(Bool.self, forKey: .quietHoursEnabled) ?? false
+        quietStartHour = try values.decodeIfPresent(Int.self, forKey: .quietStartHour) ?? 22
+        quietEndHour = try values.decodeIfPresent(Int.self, forKey: .quietEndHour) ?? 7
+        healthEnabled = try values.decodeIfPresent(Bool.self, forKey: .healthEnabled) ?? false
+        hasOnboarded = try values.decodeIfPresent(Bool.self, forKey: .hasOnboarded) ?? false
+    }
 
     var weightUnit: String { usesPounds ? "lb" : "kg" }
 
@@ -75,6 +95,15 @@ struct Profile: Codable, Equatable {
     /// Meal slots the daily target is split over.
     var mealSlots: [MealSlot] {
         appetite == .small ? MealSlot.allCases : [.breakfast, .lunch, .dinner]
+    }
+
+    /// Whether a reminder at this hour falls inside quiet hours. Quiet hours may wrap past midnight.
+    func isQuiet(hour: Int) -> Bool {
+        guard quietHoursEnabled, quietStartHour != quietEndHour else { return false }
+        if quietStartHour < quietEndHour {
+            return (quietStartHour..<quietEndHour).contains(hour)
+        }
+        return hour >= quietStartHour || hour < quietEndHour
     }
 
     static func hourLabel(_ hour: Int) -> String {

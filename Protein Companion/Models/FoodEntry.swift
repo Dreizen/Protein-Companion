@@ -15,6 +15,25 @@ enum MealSlot: String, Codable, CaseIterable, Identifiable {
         }
     }
 
+    var symbol: String {
+        switch self {
+        case .breakfast: return "sunrise"
+        case .lunch: return "sun.max"
+        case .dinner: return "moon.stars"
+        case .snack: return "leaf"
+        }
+    }
+
+    /// The hour the reminder for this meal goes out.
+    var reminderHour: Int {
+        switch self {
+        case .breakfast: return 9
+        case .lunch: return 13
+        case .dinner: return 18
+        case .snack: return 16
+        }
+    }
+
     /// The meal most likely being eaten at the given time.
     static func suggested(at date: Date = .now) -> MealSlot {
         switch Calendar.current.component(.hour, from: date) {

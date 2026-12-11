@@ -97,3 +97,45 @@ struct StreakTests {
         #expect(streak == 2)
     }
 }
+
+
+struct QuietHoursTests {
+
+    @Test func quietHoursWrapPastMidnight() {
+        var profile = Profile()
+        profile.quietHoursEnabled = true
+        profile.quietStartHour = 22
+        profile.quietEndHour = 7
+        #expect(profile.isQuiet(hour: 23))
+        #expect(profile.isQuiet(hour: 3))
+        #expect(!profile.isQuiet(hour: 12))
+    }
+
+    @Test func disabledQuietHoursAllowEverything() {
+        var profile = Profile()
+        profile.quietStartHour = 22
+        profile.quietEndHour = 7
+        #expect(!profile.isQuiet(hour: 23))
+    }
+}
+
+struct WeeklyReportTests {
+
+    @Test func summarisesTheWeek() {
+        var profile = Profile()
+        profile.usesPounds = false
+        profile.weightKg = 80
+        let calendar = Calendar(identifier: .gregorian)
+        let today = calendar.startOfDay(for: Date(timeIntervalSince1970: 1_800_000_000))
+        let entries = [FoodEntry(date: today, meal: .lunch, name: "Chicken", grams: 100, protein: 70)]
+        let weights = [
+            WeightEntry(date: today.addingTimeInterval(-86_400 * 3), kg: 82),
+            WeightEntry(date: today, kg: 80)
+        ]
+        let report = WeeklyReport.build(entries: entries, weights: weights, profile: profile,
+                                        today: today, calendar: calendar)
+        #expect(report.days.count == 7)
+        #expect(report.daysOnTarget == 0)
+        #expect(report.weightChange == -2)
+    }
+}

@@ -1,11 +1,14 @@
 import SwiftUI
+import SwiftData
 
 struct AddFoodView: View {
     let meal: MealSlot
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(ProfileStore.self) private var profileStore
     @Environment(StoreManager.self) private var store
+    @Query(sort: \SavedMeal.createdAt, order: .reverse) private var favorites: [SavedMeal]
 
     private enum Mode: String, CaseIterable, Identifiable {
         case search = "Search"
@@ -30,6 +33,7 @@ struct AddFoodView: View {
     @State private var barcodeError: String?
 
     private var parsedGrams: Double { grams.asNumber ?? 0 }
+    private var healthOn: Bool { profileStore.profile.healthEnabled }
 
     var body: some View {
         NavigationStack {
@@ -38,7 +42,8 @@ struct AddFoodView: View {
                     ForEach(Mode.allCases) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                .padding()
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
 
                 if mode == .search {
                     searchList
@@ -46,6 +51,7 @@ struct AddFoodView: View {
                     describePanel
                 }
             }
+            .paperBackground()
             .navigationTitle("Add to \(meal.title.lowercased())")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -61,17 +67,57 @@ struct AddFoodView: View {
 
     private var searchList: some View {
         List {
+            if query.isEmpty && !favorites.isEmpty {
+                Section("Favorites") {
+                    ForEach(favorites) { favorite in
+                        Button {
+                            logFavorite(favorite)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "star.fill")
+                                    .foregroundStyle(Theme.apricot)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(favorite.name)
+                                        .font(Theme.display(.headline))
+                                        .foregroundStyle(Theme.ink)
+                                    Text(favorite.foods.map(\.name).joined(separator: ", "))
+                                        .font(.footnote)
+                                        .foregroundStyle(Theme.muted)
+                                        .lineLimit(1)
+                                }
+                                Spacer()
+                                Text("\(favorite.protein.oneDecimal) g")
+                                    .font(Theme.numeral(16))
+                                    .foregroundStyle(Theme.forest)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
             if let food = selected {
                 Section {
-                    HStack {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
                         TextField("Grams", text: $grams)
                             .keyboardType(.decimalPad)
-                        Text("g").foregroundStyle(.secondary)
+                            .font(Theme.numeral(34))
+                            .foregroundStyle(Theme.ink)
+                            .frame(minWidth: 90, alignment: .leading)
+                        Text("g")
+                            .font(Theme.display(.title3))
+                            .foregroundStyle(Theme.muted)
+                        Spacer()
+                        Text("\(food.protein(for: parsedGrams).oneDecimal) g protein")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.forest)
                     }
                     Button("Add \(food.name)") {
                         add(name: food.name, grams: parsedGrams, protein: food.protein(for: parsedGrams))
                     }
+                    .buttonStyle(PrimaryButtonStyle())
                     .disabled(parsedGrams <= 0)
+                    .listRowBackground(Color.clear)
                 } header: {
                     Text(food.name)
                 } footer: {
@@ -91,8 +137,10 @@ struct AddFoodView: View {
                 }
                 if let barcodeError {
                     Text(barcodeError)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.muted)
                 }
+            } header: {
+                Text("Barcode")
             } footer: {
                 Text("Product data from Open Food Facts.")
             }
@@ -105,13 +153,13 @@ struct AddFoodView: View {
                     } label: {
                         HStack {
                             Text(food.name)
+                                .foregroundStyle(Theme.ink)
                             Spacer()
                             Text("\(food.proteinPer100g.oneDecimal) g per 100 g")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.muted)
                         }
                     }
-                    .foregroundStyle(.primary)
                 }
             }
 
@@ -129,6 +177,7 @@ struct AddFoodView: View {
                 Text("Enter the protein from a label or app you trust.")
             }
         }
+        .themedList()
         .searchable(text: $query, prompt: "Chicken, eggs, yogurt")
         .sheet(isPresented: $scanning) {
             BarcodeScannerView { code in
@@ -155,7 +204,9 @@ struct AddFoodView: View {
                             Text("Estimate protein")
                         }
                     }
+                    .buttonStyle(PrimaryButtonStyle())
                     .disabled(mealText.trimmingCharacters(in: .whitespaces).isEmpty || estimating)
+                    .listRowBackground(Color.clear)
                 } header: {
                     Text("Describe your meal")
                 } footer: {
@@ -164,8 +215,8 @@ struct AddFoodView: View {
 
                 if noMatch {
                     Section {
-                        Text("No known foods found. Try words like eggs, chicken or yogurt, or use Search.")
-                            .foregroundStyle(.secondary)
+                        Text("No known foods found. Try eggs, chicken or yogurt, or use Search.")
+                            .foregroundStyle(Theme.muted)
                     }
                 }
 
@@ -174,26 +225,30 @@ struct AddFoodView: View {
                         ForEach($estimates) { $item in
                             VStack(alignment: .leading, spacing: 6) {
                                 TextField("Food", text: $item.name)
-                                    .font(.headline)
+                                    .font(Theme.display(.headline))
                                 HStack {
                                     TextField("Grams", value: $item.grams, format: .number)
                                         .keyboardType(.decimalPad)
                                     Text("g")
+                                        .foregroundStyle(Theme.muted)
                                     Spacer()
                                     TextField("Protein", value: $item.protein, format: .number.precision(.fractionLength(1)))
                                         .keyboardType(.decimalPad)
                                     Text("g protein")
+                                        .foregroundStyle(Theme.muted)
                                 }
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
                             }
                         }
                         Button("Add \(estimates.count) to \(meal.title.lowercased())") {
                             addEstimates()
                         }
+                        .buttonStyle(PrimaryButtonStyle())
+                        .listRowBackground(Color.clear)
                     }
                 }
             }
+            .themedList()
         } else {
             ContentUnavailableView {
                 Label("Describe meals with Pro", systemImage: "sparkles")
@@ -201,7 +256,8 @@ struct AddFoodView: View {
                 Text("Type what you ate and get the protein estimate. Logging by search and quick add stays free.")
             } actions: {
                 Button("See Pro") { showingPaywall = true }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(PrimaryButtonStyle())
+                    .frame(width: 240)
             }
         }
     }
@@ -227,13 +283,24 @@ struct AddFoodView: View {
 
     private func addEstimates() {
         for item in estimates {
-            context.insert(FoodEntry(date: .now, meal: meal, name: item.name, grams: item.grams, protein: item.protein))
+            MealLogger.save(name: item.name, grams: item.grams, protein: item.protein, meal: meal,
+                            into: context, healthEnabled: healthOn)
         }
         dismiss()
     }
 
     private func add(name: String, grams: Double, protein: Double) {
-        context.insert(FoodEntry(date: .now, meal: meal, name: name, grams: grams, protein: protein))
+        MealLogger.save(name: name, grams: grams, protein: protein, meal: meal,
+                        into: context, healthEnabled: healthOn)
+        dismiss()
+    }
+
+    /// Re-logs every food in a favorite into the meal being added to, in one tap.
+    private func logFavorite(_ favorite: SavedMeal) {
+        for food in favorite.foods {
+            MealLogger.save(name: food.name, grams: food.grams, protein: food.protein, meal: meal,
+                            into: context, healthEnabled: healthOn)
+        }
         dismiss()
     }
 }

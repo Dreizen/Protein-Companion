@@ -5,7 +5,7 @@
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.organizationName.Protein-Companion</string>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
@@ -14,13 +14,28 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>NSCameraUsageDescription</key>
+	<string>The camera reads barcodes on packaged foods so you can log their protein.</string>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>
 		<integer>2</integer>
 	</array>
-	<key>NSCameraUsageDescription</key>
-	<string>The camera reads barcodes on packaged foods so you can log their protein.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Protein Companion reads your weight from Health so your weight history stays complete.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Protein Companion writes the protein and weight you log to Health.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.organizationName.Protein-Companion</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>proteincompanion</string>
+			</array>
+		</dict>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations~ipad</key>

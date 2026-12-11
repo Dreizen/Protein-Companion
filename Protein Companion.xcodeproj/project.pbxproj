@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		169EC0B9B095F9F57B3929AF /* Protein CompanionWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 2E5A6FF4CA3C1EF488DEB24E /* Protein CompanionWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7727E232833FE554F305B7B8 /* Protein CompanionWidgetExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = B190B2185F5C92248A34BDC8 /* Protein CompanionWidgetExtension.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		0A0000000000000000000021 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,16 +26,42 @@
 			remoteGlobalIDString = 0A0000000000000000000006;
 			remoteInfo = "Protein Companion";
 		};
+		9CF4452EB5AEE45A4D7A13F5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BD4D0AA0FD31B9D92E2B055C;
+			remoteInfo = "Protein CompanionWidgetExtension";
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3BF05B56AD53A2587A61C191 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				169EC0B9B095F9F57B3929AF /* Protein CompanionWidgetExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0A0000000000000000000003 /* Protein Companion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Protein Companion.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000023 /* Protein CompanionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Protein CompanionTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000033 /* Protein CompanionUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Protein CompanionUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		28668F62D3304B14B94038F6 /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist; lastKnownFileType = text.plist.xml; name = Info.plist; path = Info.plist; sourceTree = "<group>"; };
+		2E5A6FF4CA3C1EF488DEB24E /* Protein CompanionWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; name = "Protein CompanionWidgetExtension.appex"; path = "Protein CompanionWidgetExtension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3C79EE8C09166B540DEABDA4 /* Protein CompanionWidgetExtension.entitlements */ = {isa = PBXFileReference; explicitFileType = text.plist.entitlements; lastKnownFileType = text.plist.entitlements; name = "Protein CompanionWidgetExtension.entitlements"; path = "Protein CompanionWidgetExtension.entitlements"; sourceTree = "<group>"; };
+		B190B2185F5C92248A34BDC8 /* Protein CompanionWidgetExtension.swift */ = {isa = PBXFileReference; explicitFileType = sourcecode.swift; lastKnownFileType = sourcecode.swift; name = "Protein CompanionWidgetExtension.swift"; path = "Protein CompanionWidgetExtension.swift"; sourceTree = "<group>"; };
+		E87BA10104A7AB8120DE68C1 /* Protein Companion.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "Protein Companion.entitlements"; path = "Protein Companion/Protein Companion.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		0A0000000000000000000011 /* Exceptions for "Protein Companion" folder in "Protein Companion" target */ = {
+		0A0000000000000000000011 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -43,7 +74,7 @@
 		0A0000000000000000000005 /* Protein Companion */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				0A0000000000000000000011 /* Exceptions for "Protein Companion" folder in "Protein Companion" target */,
+				0A0000000000000000000011 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
 			);
 			path = "Protein Companion";
 			sourceTree = "<group>";
@@ -82,9 +113,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CA155B60BA935B2BC92D8F7E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		09D1352CEB6952F9378E0FCD /* Protein CompanionWidgetExtension */ = {
+			isa = PBXGroup;
+			children = (
+				B190B2185F5C92248A34BDC8 /* Protein CompanionWidgetExtension.swift */,
+				28668F62D3304B14B94038F6 /* Info.plist */,
+				3C79EE8C09166B540DEABDA4 /* Protein CompanionWidgetExtension.entitlements */,
+			);
+			name = "Protein CompanionWidgetExtension";
+			path = "Protein CompanionWidgetExtension";
+			sourceTree = "<group>";
+		};
 		0A0000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
@@ -92,6 +141,8 @@
 				0A0000000000000000000025 /* Protein CompanionTests */,
 				0A0000000000000000000035 /* Protein CompanionUITests */,
 				0A0000000000000000000004 /* Products */,
+				E87BA10104A7AB8120DE68C1 /* Protein Companion.entitlements */,
+				09D1352CEB6952F9378E0FCD /* Protein CompanionWidgetExtension */,
 			);
 			sourceTree = "<group>";
 		};
@@ -101,6 +152,7 @@
 				0A0000000000000000000003 /* Protein Companion.app */,
 				0A0000000000000000000023 /* Protein CompanionTests.xctest */,
 				0A0000000000000000000033 /* Protein CompanionUITests.xctest */,
+				2E5A6FF4CA3C1EF488DEB24E /* Protein CompanionWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -115,10 +167,12 @@
 				0A0000000000000000000007 /* Sources */,
 				0A0000000000000000000008 /* Frameworks */,
 				0A0000000000000000000009 /* Resources */,
+				3BF05B56AD53A2587A61C191 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				EE4B79923620FCA3551C07CF /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0A0000000000000000000005 /* Protein Companion */,
@@ -176,6 +230,25 @@
 			productReference = 0A0000000000000000000033 /* Protein CompanionUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		BD4D0AA0FD31B9D92E2B055C /* Protein CompanionWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A5BF3F173E195C0689AF6E5C /* Build configuration list for PBXNativeTarget "Protein CompanionWidgetExtension" */;
+			buildPhases = (
+				EFE689552E03D6EEB2E5D4AF /* Sources */,
+				CA155B60BA935B2BC92D8F7E /* Frameworks */,
+				9DC7AEEB467DFC7FD60FB069 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Protein CompanionWidgetExtension";
+			packageProductDependencies = (
+			);
+			productName = "Protein CompanionWidgetExtension";
+			productReference = 2E5A6FF4CA3C1EF488DEB24E /* Protein CompanionWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -216,6 +289,7 @@
 				0A0000000000000000000006 /* Protein Companion */,
 				0A0000000000000000000026 /* Protein CompanionTests */,
 				0A0000000000000000000036 /* Protein CompanionUITests */,
+				BD4D0AA0FD31B9D92E2B055C /* Protein CompanionWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -236,6 +310,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		0A0000000000000000000039 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9DC7AEEB467DFC7FD60FB069 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -266,6 +347,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EFE689552E03D6EEB2E5D4AF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7727E232833FE554F305B7B8 /* Protein CompanionWidgetExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -278,6 +367,12 @@
 			isa = PBXTargetDependency;
 			target = 0A0000000000000000000006 /* Protein Companion */;
 			targetProxy = 0A0000000000000000000031 /* PBXContainerItemProxy */;
+		};
+		EE4B79923620FCA3551C07CF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Protein CompanionWidgetExtension";
+			target = BD4D0AA0FD31B9D92E2B055C /* Protein CompanionWidgetExtension */;
+			targetProxy = 9CF4452EB5AEE45A4D7A13F5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -406,6 +501,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Protein Companion/Protein Companion.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -439,6 +535,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Protein Companion/Protein Companion.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -537,6 +634,66 @@
 			};
 			name = Release;
 		};
+		0A1D89D632E81DC392CC8F2D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Protein CompanionWidgetExtension/Protein CompanionWidgetExtension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Protein CompanionWidgetExtension/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.organizationName.Protein-Companion.proteincompanionwidgetextension";
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = Protein_CompanionWidgetExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F1EEE5936B392C8EABB08795 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "Protein CompanionWidgetExtension/Protein CompanionWidgetExtension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_LANGUAGE = en;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Protein CompanionWidgetExtension/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.organizationName.Protein-Companion.proteincompanionwidgetextension";
+				PRODUCT_BUNDLE_PACKAGE_TYPE = "XPC!";
+				PRODUCT_MODULE_NAME = Protein_CompanionWidgetExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -572,6 +729,15 @@
 			buildConfigurations = (
 				0A000000000000000000003F /* Debug */,
 				0A0000000000000000000040 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A5BF3F173E195C0689AF6E5C /* Build configuration list for PBXNativeTarget "Protein CompanionWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A1D89D632E81DC392CC8F2D /* Debug */,
+				F1EEE5936B392C8EABB08795 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

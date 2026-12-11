@@ -16,6 +16,6 @@ struct Protein_CompanionApp: App {
                 .environment(profileStore)
                 .environment(store)
         }
-        .modelContainer(for: [FoodEntry.self, WeightEntry.self])
+        .modelContainer(for: [FoodEntry.self, WeightEntry.self, SavedMeal.self])
     }
 }
